@@ -26,5 +26,14 @@ namespace PetLimeira.Services
 
             banco.SaveChanges();
         }
+
+        public static void DeletarPet(Pet petDeletado)
+        {
+            using var banco = new DataBaseContext();
+
+            banco.ControlePet.Remove(petDeletado);
+
+            banco.SaveChanges();
+        }
     }
 }
